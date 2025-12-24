@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grow-shrink </title>
+</head>
+<body>
+    <div class="textcontainer"></div>
+</body>
+<style>
+    .textcontainer{
+        font-family: 'Arial Black', Gadget, sans-serif;
+        text-align: center;
+        margin-top: 20%;
+    }
+</style>
+<script>
+    let container=document.querySelector('.textcontainer');
+    let size=10;
+    let growing=true;
+    function growShrink(){
+        if(growing){
+            container.style.color="blue";
+            size++;
+            if(size>=200){
+                growing=false;
+            }
+        else{
+           container.style.color="red";
+            size--;
+            if(size<=10){
+                growing=true;
+            }
+        }
+        container.style.fontSize=size+'px';
+        container.innerText='Hala Madrid!';
+    }
+    setInterval(growShrink,2);
+</script>
+</html>
